@@ -36,31 +36,6 @@ This mirrors how internal platforms at companies separate batch processing from 
 
 ---
 
-## Architecture Overview
-
-MovieMetric is implemented as a **distributed backend system** with clear separation of responsibilities:
-
-- **API (FastAPI)**  
-  Stateless, read-only service that serves precomputed data via REST endpoints.
-
-- **Worker (Celery)**  
-  Executes background jobs for ingestion, analytics computation, search indexing, and recommendations.
-
-- **Scheduler (Celery Beat)**  
-  Automates periodic ingestion and recomputation of analytics.
-
-- **PostgreSQL**  
-  Source of truth for raw data, normalized relations, and precomputed analytics artifacts.
-
-- **Redis**  
-  Used as a task queue for background jobs and as a cache for hot API endpoints.
-
-- **Meilisearch**  
-  Dedicated full-text search engine for fast, filtered movie search.
-
-
----
-
 ## Technologies Used
 
 - **Backend:** FastAPI, SQLAlchemy  
