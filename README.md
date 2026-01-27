@@ -29,6 +29,47 @@ Perfect for building movie apps, dashboards, or just exploring what makes movies
 - **Meilisearch** for fast search
 - **Docker** to run everything easily
 
+## Project Structure
+
+```
+MovieGPT/
+├── services/
+│   ├── api/                    # FastAPI application
+│   │   ├── app/
+│   │   │   ├── main.py        # FastAPI app entry point
+│   │   │   ├── db.py          # Database connection
+│   │   │   ├── models.py      # SQLAlchemy models
+│   │   │   ├── schemas.py     # Pydantic schemas
+│   │   │   ├── cache.py       # Redis caching utilities
+│   │   │   ├── middleware.py  # Performance monitoring
+│   │   │   └── routers/       # API route handlers
+│   │   ├── alembic/           # Database migrations
+│   │   └── Dockerfile
+│   ├── worker/                 # Celery worker
+│   │   ├── worker_app/
+│   │   │   ├── celery_app.py  # Celery configuration
+│   │   │   ├── tasks_ingest.py
+│   │   │   ├── tasks_compute.py
+│   │   │   └── tasks_search.py
+│   │   └── Dockerfile
+│   └── scheduler/              # Celery Beat scheduler
+│       └── Dockerfile
+├── infra/
+│   ├── docker-compose.yml     # Service orchestration
+│   └── .env                    # Environment variables
+├── tests/                      # Test suite
+│   ├── unit/                  # Unit tests
+│   ├── integration/           # Integration tests
+│   └── worker/                # Worker tests
+├── scripts/
+│   ├── export_db.sh           # Database export
+│   └── import_db.sh           # Database import
+├── data/
+│   └── database_dump.sql      # Pre-populated database
+└── requirements.txt           # Python dependencies
+```
+
+
 ## Quick Start
 
 ### Prerequisites
@@ -118,46 +159,6 @@ Perfect for building movie apps, dashboards, or just exploring what makes movies
 
 That's it! The API is running at http://localhost:8000
 
-
-## Project Structure
-
-```
-MovieGPT/
-├── services/
-│   ├── api/                    # FastAPI application
-│   │   ├── app/
-│   │   │   ├── main.py        # FastAPI app entry point
-│   │   │   ├── db.py          # Database connection
-│   │   │   ├── models.py      # SQLAlchemy models
-│   │   │   ├── schemas.py     # Pydantic schemas
-│   │   │   ├── cache.py       # Redis caching utilities
-│   │   │   ├── middleware.py  # Performance monitoring
-│   │   │   └── routers/       # API route handlers
-│   │   ├── alembic/           # Database migrations
-│   │   └── Dockerfile
-│   ├── worker/                 # Celery worker
-│   │   ├── worker_app/
-│   │   │   ├── celery_app.py  # Celery configuration
-│   │   │   ├── tasks_ingest.py
-│   │   │   ├── tasks_compute.py
-│   │   │   └── tasks_search.py
-│   │   └── Dockerfile
-│   └── scheduler/              # Celery Beat scheduler
-│       └── Dockerfile
-├── infra/
-│   ├── docker-compose.yml     # Service orchestration
-│   └── .env                    # Environment variables
-├── tests/                      # Test suite
-│   ├── unit/                  # Unit tests
-│   ├── integration/           # Integration tests
-│   └── worker/                # Worker tests
-├── scripts/
-│   ├── export_db.sh           # Database export
-│   └── import_db.sh           # Database import
-├── data/
-│   └── database_dump.sql      # Pre-populated database
-└── requirements.txt           # Python dependencies
-```
 
 ## API Endpoints (Screenshots for some of them)
 
