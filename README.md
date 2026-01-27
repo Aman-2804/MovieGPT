@@ -184,7 +184,7 @@ MovieGPT/
    curl http://localhost:8000/health
    ```
 
-That's it! The API is running at http://localhost:8000
+That's it! The API is running at http://localhost:8000/docs
 
 
 ## API Endpoints (Screenshots for some of them)
