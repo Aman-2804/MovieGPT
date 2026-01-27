@@ -55,10 +55,16 @@ def build_search_index(self: Task):
         
         documents = [movie_to_search_document(movie) for movie in movies]
         
+        # Get or create index
         try:
             index = client.get_index(index_name)
         except MeilisearchError:
-            index = client.create_index(index_name, {"primaryKey": "id"})
+            # Index doesn't exist, create it
+            client.create_index(index_name, {"primaryKey": "id"})
+            index = client.get_index(index_name)
+        
+        # Configure index settings
+        try:
             index.update_searchable_attributes(["title", "overview", "genres"])
             index.update_filterable_attributes([
                 "release_year",
@@ -73,6 +79,9 @@ def build_search_index(self: Task):
                 "vote_count",
                 "popularity",
             ])
+        except Exception:
+            # Settings might already be configured, continue
+            pass
         
         task_info = index.add_documents(documents)
         
@@ -111,13 +120,22 @@ def index_movie_in_meilisearch(self: Task, movie_id: int):
         
         document = movie_to_search_document(movie)
         
+        # Get or create index
         try:
             index = client.get_index(index_name)
         except MeilisearchError:
-            index = client.create_index(index_name, {"primaryKey": "id"})
+            # Index doesn't exist, create it
+            client.create_index(index_name, {"primaryKey": "id"})
+            index = client.get_index(index_name)
+        
+        # Configure index settings
+        try:
             index.update_searchable_attributes(["title", "overview", "genres"])
             index.update_filterable_attributes(["release_year", "genres", "vote_average", "vote_count", "popularity"])
             index.update_sortable_attributes(["release_year", "vote_average", "vote_count", "popularity"])
+        except Exception:
+            # Settings might already be configured, continue
+            pass
         
         task_info = index.add_documents([document])
         
@@ -156,13 +174,22 @@ def bulk_index_movies(self: Task, movie_ids: List[int]):
         
         documents = [movie_to_search_document(movie) for movie in movies]
         
+        # Get or create index
         try:
             index = client.get_index(index_name)
         except MeilisearchError:
-            index = client.create_index(index_name, {"primaryKey": "id"})
+            # Index doesn't exist, create it
+            client.create_index(index_name, {"primaryKey": "id"})
+            index = client.get_index(index_name)
+        
+        # Configure index settings
+        try:
             index.update_searchable_attributes(["title", "overview", "genres"])
             index.update_filterable_attributes(["release_year", "genres", "vote_average", "vote_count", "popularity"])
             index.update_sortable_attributes(["release_year", "vote_average", "vote_count", "popularity"])
+        except Exception:
+            # Settings might already be configured, continue
+            pass
         
         task_info = index.add_documents(documents)
         
