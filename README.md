@@ -126,7 +126,7 @@ MovieGPT/
 
 5. **Load some data**
    
-   Option 1: Import pre-populated database (fastest, recommended)
+   Option 1: Import pre-populated database (What I do)
    ```bash
    cd infra
    docker compose exec -T postgres psql -U moviegpt -d moviegpt < ../data/database_dump.sql
