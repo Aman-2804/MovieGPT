@@ -126,7 +126,7 @@ MovieGPT/
 
 5. **Load some data**
    
-   Option 1: Import pre-populated database (What I do)
+   *Option 1: Import pre-populated database (What I do)
    
    **Important:** If you already ran migrations (step 4), you need to drop tables first:
    ```bash
@@ -149,7 +149,7 @@ MovieGPT/
    docker compose exec -T postgres psql -U moviegpt -d moviegpt < ../data/database_dump.sql
    ```
    
-   Option 2: Fetch fresh data from TMDB (requires valid TMDB_API_KEY)
+   *Option 2: Fetch fresh data from TMDB (requires valid TMDB_API_KEY)
    ```bash
    curl -X POST http://localhost:8000/admin/ingest/run
    ```
