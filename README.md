@@ -128,7 +128,7 @@ MovieGPT/
 
    - **Option 1: Import pre-populated database** *(recommended)*
 
-     **Important:** If you already ran migrations (step 4), you need to drop tables first:
+     - **Important:** If you already ran migrations (step 4), you need to drop tables first:
 
      ```bash
      cd infra
@@ -144,7 +144,7 @@ MovieGPT/
      docker compose exec -T postgres psql -U moviegpt -d moviegpt < ../data/database_dump.sql
      ```
 
-     **If starting fresh** (before migrations), you can import directly:
+     - **If starting fresh** (before migrations), you can import directly:
 
      ```bash
      cd infra
