@@ -163,11 +163,18 @@ MovieGPT/
 
 ### Movies
 
-- `GET /movies` - List movies with pagination
-  <img src="https://github.com/user-attachments/assets/3f1f2dc4-fac9-4aeb-b591-7569df42b0f9" width="45%" />
-- `GET /movies/{id}` - Get movie by ID
-  <img src="https://github.com/user-attachments/assets/1b7adb5d-9e05-4aff-950b-d89016a51ce9" width="45%" />
+- `GET /movies` - List movies with pagination  
+  <p align="center">
+    <img src="https://github.com/user-attachments/assets/3f1f2dc4-fac9-4aeb-b591-7569df42b0f9" width="70%" />
+  </p>
+
+- `GET /movies/{id}` - Get movie by ID  
+  <p align="center">
+    <img src="https://github.com/user-attachments/assets/1b7adb5d-9e05-4aff-950b-d89016a51ce9" width="70%" />
+  </p>
+
 - `GET /movies/trending` - Get trending movies
+
 
 
 ### Analytics
@@ -177,9 +184,13 @@ MovieGPT/
 
 ### Search
 
-- `GET /search?q={query}` - Full-text search with filters
-  - Query params: `min_rating`, `year`, `genre`, `limit`, `offset`
-<img src="https://github.com/user-attachments/assets/8b891dfb-8693-408b-bd1b-ba6c426b0021" width="45%" />
+- `GET /search?q={query}` — Full-text search with filters  
+  - Query params: `min_rating`, `year`, `genre`, `limit`, `offset`  
+
+  <p align="center">
+    <img src="https://github.com/user-attachments/assets/8b891dfb-8693-408b-bd1b-ba6c426b0021" width="70%" />
+  </p>
+
 
 ### Admin
 
@@ -194,8 +205,11 @@ MovieGPT/
 
 ### Health & Metrics
 
-- `GET /health` - Service health checks
-<img src="https://github.com/user-attachments/assets/b53d0670-150f-4173-b5f1-3400d562c753" width="45%" />
+- `GET /health` — Service health checks  
+
+  <p align="center">
+    <img src="https://github.com/user-attachments/assets/b53d0670-150f-4173-b5f1-3400d562c753" width="60%" />
+  </p>
 
 - `GET /metrics` - System metrics and performance data
 
