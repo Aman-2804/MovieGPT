@@ -208,6 +208,10 @@ That's it! The API is running at http://localhost:8000/docs
 ### Analytics
 
 - `GET /analytics/top-genres` - Top genres by volume
+  <p align="center">
+     <img src="https://github.com/user-attachments/assets/ed3a28ac-a1e4-44bf-a412-bb4abf08ce40" width="70%" />
+  </p>
+
 - `GET /analytics/ratings-by-decade` - Average ratings by decade
 
 ### Search
@@ -228,6 +232,10 @@ That's it! The API is running at http://localhost:8000/docs
 - `POST /admin/compute/ratings-by-decade` - Compute ratings by decade
 - `POST /admin/compute/recommendations` - Generate recommendations
 - `POST /admin/compute/all` - Run all compute tasks
+  <p align="center">
+    <img src="https://github.com/user-attachments/assets/ab394840-959d-4eff-a15b-16a3afd064de" width="70%" />
+  </p>
+
 - `POST /admin/search/build-index` - Build Meilisearch index
 - `GET /admin/jobs/{task_id}` - Get job status
 
