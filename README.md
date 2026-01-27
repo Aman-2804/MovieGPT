@@ -4,6 +4,8 @@
 
 Instead of querying third-party APIs directly every time, It ingests raw movie data from external APIs, normalizes it into a relational database, precomputes analytics in background jobs, and serves fast, read-only REST APIs for discovery, analytics, and search.
 
+<img width="1440" height="818" alt="Screenshot 2026-01-27 at 11 12 02 AM" src="https://github.com/user-attachments/assets/02d04665-d673-471d-94be-90d5074887f8" />
+
 ---
 
 ## Key Features
