@@ -118,36 +118,6 @@ Perfect for building movie apps, dashboards, or just exploring what makes movies
 
 That's it! The API is running at http://localhost:8000
 
-### Troubleshooting
-
-If you encounter errors, check these common issues:
-
-**"env file not found" error:**
-- Make sure you created `infra/.env` before running `docker compose up`
-- The file must be in the `infra/` directory
-
-**"ModuleNotFoundError" or missing dependencies:**
-- Rebuild containers: `cd infra && docker compose build`
-- Then restart: `docker compose up -d`
-
-**Worker/Scheduler not starting:**
-- Check logs: `docker compose logs worker`
-- Rebuild worker: `docker compose build worker && docker compose up -d worker`
-
-**Search index not available:**
-- Make sure the build-index task completed: Check job status at `/admin/jobs/{task_id}`
-- Rebuild index: `curl -X POST http://localhost:8000/admin/search/build-index`
-- Wait a few seconds for indexing to complete
-
-**Database connection errors:**
-- Wait for PostgreSQL to be healthy: `docker compose ps` (should show "healthy")
-- Check if migrations ran: `docker compose exec api python -m alembic current`
-
-**Check service status:**
-```bash
-docker compose ps
-curl http://localhost:8000/health
-```
 
 ## Project Structure
 
@@ -305,10 +275,38 @@ The scheduler automatically runs:
 - **Nightly (3 AM UTC)**: Recompute trending scores
 - **Weekly (Monday 4 AM UTC)**: Rebuild search index
 
+### Troubleshooting
+
+If you encounter errors, check these common issues:
+
+**"env file not found" error:**
+- Make sure you created `infra/.env` before running `docker compose up`
+- The file must be in the `infra/` directory
+
+**"ModuleNotFoundError" or missing dependencies:**
+- Rebuild containers: `cd infra && docker compose build`
+- Then restart: `docker compose up -d`
+
+**Worker/Scheduler not starting:**
+- Check logs: `docker compose logs worker`
+- Rebuild worker: `docker compose build worker && docker compose up -d worker`
+
+**Search index not available:**
+- Make sure the build-index task completed: Check job status at `/admin/jobs/{task_id}`
+- Rebuild index: `curl -X POST http://localhost:8000/admin/search/build-index`
+- Wait a few seconds for indexing to complete
+
+**Database connection errors:**
+- Wait for PostgreSQL to be healthy: `docker compose ps` (should show "healthy")
+- Check if migrations ran: `docker compose exec api python -m alembic current`
+
+**Check service status:**
+```bash
+docker compose ps
+curl http://localhost:8000/health
+```
+
 ## License
 
 MIT
 
----
-
-Built with ❤️ for movie lovers and data enthusiasts
