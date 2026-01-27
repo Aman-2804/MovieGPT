@@ -126,33 +126,45 @@ MovieGPT/
 
 5. **Load some data**
    
-   *Option 1: Import pre-populated database (What I do)
-   
-   **Important:** If you already ran migrations (step 4), you need to drop tables first:
-   ```bash
-   cd infra
-   # Drop existing tables (if any)
-   docker compose exec -T postgres psql -U moviegpt -d moviegpt << EOF
-   DROP TABLE IF EXISTS movie_recommendations CASCADE;
-   DROP TABLE IF EXISTS ratings_by_decade CASCADE;
-   DROP TABLE IF EXISTS genre_stats_daily CASCADE;
-   DROP TABLE IF EXISTS movie_trending_daily CASCADE;
-   DROP TABLE IF EXISTS movies CASCADE;
-   EOF
-   # Now import the dump
-   docker compose exec -T postgres psql -U moviegpt -d moviegpt < ../data/database_dump.sql
-   ```
-   
-   **If starting fresh** (before migrations), you can import directly:
-   ```bash
-   cd infra
-   docker compose exec -T postgres psql -U moviegpt -d moviegpt < ../data/database_dump.sql
-   ```
-   
-   *Option 2: Fetch fresh data from TMDB (requires valid TMDB_API_KEY)
-   ```bash
-   curl -X POST http://localhost:8000/admin/ingest/run
-   ```
+   5. **Load some data**
+
+   - **Option 1: Import pre-populated database** *(recommended)*
+
+     **Important:** If you already ran migrations (step 4), you need to drop tables first:
+
+     ```bash
+     cd infra
+     # Drop existing tables (if any)
+     docker compose exec -T postgres psql -U moviegpt -d moviegpt << EOF
+     DROP TABLE IF EXISTS movie_recommendations CASCADE;
+     DROP TABLE IF EXISTS ratings_by_decade CASCADE;
+     DROP TABLE IF EXISTS genre_stats_daily CASCADE;
+     DROP TABLE IF EXISTS movie_trending_daily CASCADE;
+     DROP TABLE IF EXISTS movies CASCADE;
+     EOF
+     # Now import the dump
+     docker compose exec -T postgres psql -U moviegpt -d moviegpt < ../data/database_dump.sql
+     ```
+
+     **If starting fresh** (before migrations), you can import directly:
+
+     ```bash
+     cd infra
+     docker compose exec -T postgres psql -U moviegpt -d moviegpt < ../data/database_dump.sql
+     ```
+
+   - **Option 2: Fetch fresh data from TMDB** *(requires valid `TMDB_API_KEY`)*
+
+     ```bash
+     curl -X POST http://localhost:8000/admin/ingest/run
+     ```
+
+     Check job status:
+
+     ```bash
+     curl http://localhost:8000/admin/jobs/{task_id}
+     ```
+
    
    Check job status:
    ```bash
