@@ -127,6 +127,23 @@ MovieGPT/
 5. **Load some data**
    
    Option 1: Import pre-populated database (What I do)
+   
+   **Important:** If you already ran migrations (step 4), you need to drop tables first:
+   ```bash
+   cd infra
+   # Drop existing tables (if any)
+   docker compose exec -T postgres psql -U moviegpt -d moviegpt << EOF
+   DROP TABLE IF EXISTS movie_recommendations CASCADE;
+   DROP TABLE IF EXISTS ratings_by_decade CASCADE;
+   DROP TABLE IF EXISTS genre_stats_daily CASCADE;
+   DROP TABLE IF EXISTS movie_trending_daily CASCADE;
+   DROP TABLE IF EXISTS movies CASCADE;
+   EOF
+   # Now import the dump
+   docker compose exec -T postgres psql -U moviegpt -d moviegpt < ../data/database_dump.sql
+   ```
+   
+   **If starting fresh** (before migrations), you can import directly:
    ```bash
    cd infra
    docker compose exec -T postgres psql -U moviegpt -d moviegpt < ../data/database_dump.sql
@@ -314,6 +331,11 @@ If you encounter errors, check these common issues:
 **Database connection errors:**
 - Wait for PostgreSQL to be healthy: `docker compose ps` (should show "healthy")
 - Check if migrations ran: `docker compose exec api python -m alembic current`
+
+**"relation already exists" or "duplicate key" errors when importing database:**
+- This happens if you ran migrations before importing the dump
+- Drop tables first: See step 5 in Setup section (Option 1)
+- Or skip the import if you already have data and use TMDB ingestion instead
 
 **Check service status:**
 ```bash
