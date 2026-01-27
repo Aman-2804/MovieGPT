@@ -18,24 +18,6 @@ Instead of querying third-party APIs directly every time, It ingests raw movie d
 
 ---
 
-## Why Movie Metric
-
-Most movie APIs (like TMDB) are great for lookups, but bad for analytics:
-
-- they push computation to the client
-- they don’t support domain-specific metrics (trending, aggregates, time-based stats)
-- repeated queries are slow and inefficient
-
-MovieMetric is built to explore how production systems solve this problem:
-
-- ingest once
-- compute offline
-- serve fast
-
-This mirrors how internal platforms at companies separate batch processing from online serving.
-
----
-
 ## Technologies Used
 
 - **Backend:** FastAPI, SQLAlchemy  
