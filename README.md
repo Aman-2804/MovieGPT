@@ -125,8 +125,6 @@ MovieGPT/
    ```
 
 5. **Load some data**
-   
-   5. **Load some data**
 
    - **Option 1: Import pre-populated database** *(recommended)*
 
